@@ -1,6 +1,7 @@
 # Secrets and local environment overrides (never commit real tokens)
 .env
 config/l4all_test.toml
+config/dussmann_dev.toml
 
 # Runtime state, locks, logs, and local working queues
 var/

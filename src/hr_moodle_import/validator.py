@@ -12,8 +12,18 @@ from .models import HRRow, ValidatedAssignment, ValidationIssue
 
 
 EMAIL_SYNTAX_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")
-COURSE_CODE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/ -]{0,99}$")
 ALLOWED_AUTH_METHODS = frozenset({"manual", "oauth2", "oidc", "ldap", "saml2"})
+
+
+def _is_valid_course_identifier(code: str) -> bool:
+    """Validate Moodle course shortname/idnumber (supports spaces, parentheses, apostrophes, accents)."""
+    if not code or len(code) > 150:
+        return False
+    if "@" in code or "://" in code:
+        return False
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in code):
+        return False
+    return any(ch.isalnum() for ch in code)
 
 COMMON_DOMAIN_TYPOS: dict[str, str] = {
     "gmial.com": "gmail.com",
@@ -320,7 +330,7 @@ def _validate_single_assignment(
                 suggested_action=f"Enter the Moodle course shortname in row {row_no}.",
             )
         )
-    elif not COURSE_CODE_RE.match(item.course_code) or "@" in item.course_code:
+    elif not _is_valid_course_identifier(item.course_code):
         issues.append(
             ValidationIssue(
                 code="invalid_course_code_format",

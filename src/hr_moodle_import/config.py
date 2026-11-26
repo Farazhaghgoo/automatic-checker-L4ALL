@@ -38,6 +38,11 @@ def normalize_site_url(url: str) -> str:
     scheme = parsed.scheme.lower()
     netloc = parsed.netloc.lower()
     path = parsed.path.rstrip("/")
+    if path.lower().endswith(".php"):
+        raise ConfigError(
+            f"Moodle URL '{url}' points to a specific PHP page. Use the Moodle root URL instead "
+            "(for example 'https://www.inrebusdl.it/dussmann')."
+        )
     return f"{scheme}://{netloc}{path}"
 
 

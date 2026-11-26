@@ -1,0 +1,54 @@
+# Configuration template for the Dussmann Moodle site at https://www.inrebusdl.it/dussmann
+# IMPORTANT: Confirm this URL is the DEV/TEST instance (and outgoing mail is safe/diverted)
+# before running `apply`. Note that `check-connection` and `preview` are 100% read-only.
+
+[environment]
+name = "dussmann-dev"
+allowed_test_site_url = "https://www.inrebusdl.it/dussmann"
+# Required because 'www.inrebusdl.it' does not contain 'test' or 'dev' in the hostname:
+allow_non_test_hostname = true
+
+[moodle]
+backend = "moodle_rest"
+site_url = "https://www.inrebusdl.it/dussmann"
+token_env_var = "DUSSMANN_MOODLE_WS_TOKEN"
+verify_tls = true
+timeout_seconds = 20
+course_lookup_field = "shortname"
+student_role_id = 5
+default_auth_method = "manual"
+
+[csv]
+delimiter = "auto"
+encoding = "utf-8-sig"
+allow_cp1252_fallback = true
+multi_course_separators = ["|", ";"]
+
+[csv.columns]
+employee_id = ["employee_id", "matricola", "codice_dipendente", "id_dipendente"]
+first_name = ["first_name", "firstname", "nome"]
+last_name = ["last_name", "lastname", "cognome"]
+email = ["email", "e-mail", "indirizzo_email", "mail"]
+course_code = ["course_code", "courses", "corso", "codice_corso", "course_shortname"]
+auth_method = ["auth_method", "sign_in_method", "metodo_accesso", "auth"]
+
+[identity]
+username_prefix = "dussmann_"
+match_by_idnumber = true
+match_legacy_by_email = true
+require_name_match_on_legacy_email = true
+changed_email_policy = "flag_for_review"
+
+[validation]
+# Replace with your own INREBUS test inbox domain (e.g. ["inrebus.it"]) before running `apply`!
+allowed_recipient_domains = ["inrebus.it"]
+reject_role_addresses = true
+check_common_domain_typos = true
+
+[paths]
+state_db = "var/dussmann_state.sqlite3"
+inbox_dir = "var/inbox"
+processing_dir = "var/processing"
+processed_dir = "var/processed"
+failed_dir = "var/failed"
+reports_dir = "var/reports"

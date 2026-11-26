@@ -64,6 +64,24 @@ class ValidatorTests(unittest.TestCase):
             self.assertEqual(parsed[1].row.course_code, "L4ALL-GDPR-01")
             self.assertEqual(parsed[0].row.full_name, "Nicolò Riva")
 
+    def test_italian_descriptive_moodle_course_shortnames_with_parentheses_and_apostrophes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = make_test_config(root)
+            csv_file = root / "dussmann_courses.csv"
+            csv_file.write_text(
+                "employee_id,first_name,last_name,email,course_code\n"
+                "EMP-20,Sara,Rossi,sara@pilot-test.l4all.example,Corso di Onboarding (N)|Pensa all'ambiente\n"
+                "EMP-21,Bad,Course,sara2@pilot-test.l4all.example,not-a-course@pilot-test.l4all.example\n",
+                encoding="utf-8",
+            )
+            parsed = parse_and_validate_hr_csv(csv_file, cfg)
+            self.assertEqual(len(parsed), 3)
+            self.assertFalse(parsed[0].has_errors)
+            self.assertFalse(parsed[1].has_errors)
+            self.assertTrue(parsed[2].has_errors)
+            self.assertIn("invalid_course_code_format", [i.code for i in parsed[2].issues])
+
     def test_detects_missing_email_domain_typo_role_mailbox_and_disallowed_domain(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
