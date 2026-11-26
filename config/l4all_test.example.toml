@@ -1,0 +1,70 @@
+# Example configuration for the L4ALL Moodle TEST environment.
+# Copy to `config/l4all_test.toml` and replace the placeholder URLs/domains once IT confirms them.
+# Credentials are read ONLY from the environment variable named in `token_env_var` (or `.env`).
+
+[environment]
+name = "l4all-test"
+# Hard safety lock: live `apply` refuses to run unless BOTH `moodle.site_url` and Moodle's own
+# `core_webservice_get_site_info` response match this exact test-site URL.
+allowed_test_site_url = "https://test-lms.l4all.example"
+allow_non_test_hostname = false
+
+[moodle]
+# Backend choices:
+# - "moodle_rest" : Live HTTPS connection to Moodle Web Services REST API (recommended)
+# - "simulated"   : Local stateful Moodle simulator (for offline rehearsals & fault testing)
+# - "offline"     : File-only validation with unverified Moodle lookups
+backend = "moodle_rest"
+site_url = "https://test-lms.l4all.example"
+token_env_var = "L4ALL_MOODLE_WS_TOKEN"
+verify_tls = true
+timeout_seconds = 20
+# How HR's course column maps to Moodle courses ("shortname" or "idnumber")
+course_lookup_field = "shortname"
+# Default Moodle role ID for manual course enrolment (5 = student on standard Moodle installs)
+student_role_id = 5
+# Default authentication plugin for newly created L4ALL learners ("manual" triggers password welcome via cron)
+default_auth_method = "manual"
+
+[csv]
+# "auto" detects comma (,) vs Italian Excel semicolon (;) automatically
+delimiter = "auto"
+encoding = "utf-8-sig"
+allow_cp1252_fallback = true
+# Separators allowed inside a single course cell when one learner is assigned multiple courses
+multi_course_separators = ["|", ";"]
+
+[csv.columns]
+employee_id = ["employee_id", "matricola", "codice_dipendente", "id_dipendente"]
+first_name = ["first_name", "firstname", "nome"]
+last_name = ["last_name", "lastname", "cognome"]
+email = ["email", "e-mail", "indirizzo_email", "mail"]
+course_code = ["course_code", "courses", "corso", "codice_corso", "course_shortname"]
+auth_method = ["auth_method", "sign_in_method", "metodo_accesso", "auth"]
+
+[identity]
+# Generates deterministic lowercase Moodle usernames for brand-new accounts (e.g. "l4all_emp_2001")
+username_prefix = "l4all_"
+match_by_idnumber = true
+# Safely match pre-existing Moodle staff accounts (empty idnumber, unique email, matching first+last name)
+match_legacy_by_email = true
+require_name_match_on_legacy_email = true
+# When idnumber matches an existing Moodle account whose email differs from HR's CSV:
+# - "flag_for_review" (default): never create a second account; pause row for HR/admin confirmation
+# - "reuse_existing_keep_moodle_email": enrol existing account and warn HR about the email difference
+changed_email_policy = "flag_for_review"
+
+[validation]
+# Pilot safeguard: restrict imports on a cloned test site to team-controlled test domains!
+# Set to [] only after IT confirms outbound test mail is captured or ready for wider addresses.
+allowed_recipient_domains = ["pilot-test.l4all.example"]
+reject_role_addresses = true
+check_common_domain_typos = true
+
+[paths]
+state_db = "var/state.sqlite3"
+inbox_dir = "var/inbox"
+processing_dir = "var/processing"
+processed_dir = "var/processed"
+failed_dir = "var/failed"
+reports_dir = "var/reports"

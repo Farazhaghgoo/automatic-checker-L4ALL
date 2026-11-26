@@ -1,0 +1,7 @@
+employee_id,first_name,last_name,email,course_code
+EMP-2001,Chiara,Ferri,chiara.ferri@pilot-test.l4all.example,L4ALL-SAFE-01;L4ALL-GDPR-01
+EMP-1042,Sara,Rossi,sara.rossi@pilot-test.l4all.example,L4ALL-SAFE-01
+EMP-2002,Luca,Bianchi,,L4ALL-SAFE-01
+EMP-2003,Marco,Verdi,marco.verdi@pilot-test.l4all.example,L4ALL-SAFE-01
+EMP-2004,Elena,Conti,elena.conti@pilot-test.l4all.example,L4ALL-UNKNOWN-99
+EMP-2005,Matteo,Galli,matteo.galli@pilot-test.l4all.example,L4ALL-SAFE-01

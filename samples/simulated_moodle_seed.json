@@ -1,0 +1,115 @@
+{
+  "site": {
+    "sitename": "L4ALL Training Portal (Test Environment)",
+    "siteurl": "https://test-lms.l4all.example",
+    "release": "4.5.2+ (Build: 20241007)",
+    "version": "2024100702"
+  },
+  "next_user_id": 101,
+  "courses": [
+    {
+      "id": 10,
+      "shortname": "L4ALL-ONBOARD-01",
+      "fullname": "Orientamento e Sicurezza Base",
+      "idnumber": "CRS-ONB-01",
+      "visible": true
+    },
+    {
+      "id": 11,
+      "shortname": "L4ALL-SAFE-01",
+      "fullname": "Salute e Sicurezza sul Lavoro (Accordo Stato-Regioni)",
+      "idnumber": "CRS-SAFE-01",
+      "visible": true
+    },
+    {
+      "id": 12,
+      "shortname": "L4ALL-GDPR-01",
+      "fullname": "Protezione dei Dati Personali (GDPR)",
+      "idnumber": "CRS-GDPR-01",
+      "visible": true
+    }
+  ],
+  "users": [
+    {
+      "id": 42,
+      "username": "sara.rossi",
+      "firstname": "Sara",
+      "lastname": "Rossi",
+      "email": "sara.rossi@pilot-test.l4all.example",
+      "idnumber": "EMP-1042",
+      "auth": "manual",
+      "suspended": false,
+      "password_hash": "$2y$10$existing_sara_bcrypt_hash_preserved",
+      "training_history": [
+        {
+          "course_id": 10,
+          "shortname": "L4ALL-ONBOARD-01",
+          "completion_status": "completed",
+          "certificate_issued": true
+        }
+      ],
+      "created_at": "2026-02-15T09:00:00+00:00"
+    },
+    {
+      "id": 51,
+      "username": "m.verdi.2024",
+      "firstname": "Marco",
+      "lastname": "Verdi",
+      "email": "m.verdi.old@pilot-test.l4all.example",
+      "idnumber": "EMP-2003",
+      "auth": "manual",
+      "suspended": false,
+      "password_hash": "$2y$10$existing_mverdi_hash_1",
+      "training_history": [],
+      "created_at": "2025-05-10T10:30:00+00:00"
+    },
+    {
+      "id": 52,
+      "username": "marco.verdi",
+      "firstname": "Marco",
+      "lastname": "Verdi",
+      "email": "marco.verdi@pilot-test.l4all.example",
+      "idnumber": "",
+      "auth": "manual",
+      "suspended": false,
+      "password_hash": "$2y$10$existing_mverdi_hash_2",
+      "training_history": [],
+      "created_at": "2025-11-03T14:15:00+00:00"
+    },
+    {
+      "id": 60,
+      "username": "g.neri",
+      "firstname": "Giulia",
+      "lastname": "Neri",
+      "email": "giulia.neri@pilot-test.l4all.example",
+      "idnumber": "",
+      "auth": "manual",
+      "suspended": false,
+      "password_hash": "$2y$10$legacy_giulia_hash_preserved",
+      "training_history": [
+        {
+          "course_id": 10,
+          "shortname": "L4ALL-ONBOARD-01",
+          "completion_status": "completed",
+          "certificate_issued": true
+        }
+      ],
+      "created_at": "2025-09-01T08:00:00+00:00"
+    }
+  ],
+  "enrolments": [
+    {
+      "user_id": 42,
+      "course_id": 10,
+      "role_id": 5,
+      "enrolled_at": "2026-02-15T09:05:00+00:00"
+    },
+    {
+      "user_id": 60,
+      "course_id": 10,
+      "role_id": 5,
+      "enrolled_at": "2025-09-01T08:05:00+00:00"
+    }
+  ],
+  "welcome_queue_events": []
+}

@@ -1,0 +1,51 @@
+# Local runnable demo configuration using the stateful simulated L4ALL Moodle test environment.
+# Used to prove preview, apply, replay idempotency, and crash recovery locally with fictional learners.
+
+[environment]
+name = "l4all-local-simulation"
+allowed_test_site_url = "https://test-lms.l4all.example"
+allow_non_test_hostname = false
+
+[moodle]
+backend = "simulated"
+site_url = "https://test-lms.l4all.example"
+token_env_var = "L4ALL_MOODLE_WS_TOKEN"
+simulated_state_file = "var/simulated_moodle_state.json"
+simulated_seed_file = "samples/simulated_moodle_seed.json"
+course_lookup_field = "shortname"
+student_role_id = 5
+default_auth_method = "manual"
+
+[csv]
+delimiter = "auto"
+encoding = "utf-8-sig"
+allow_cp1252_fallback = true
+multi_course_separators = ["|", ";"]
+
+[csv.columns]
+employee_id = ["employee_id", "matricola", "codice_dipendente", "id_dipendente"]
+first_name = ["first_name", "firstname", "nome"]
+last_name = ["last_name", "lastname", "cognome"]
+email = ["email", "e-mail", "indirizzo_email", "mail"]
+course_code = ["course_code", "courses", "corso", "codice_corso", "course_shortname"]
+auth_method = ["auth_method", "sign_in_method", "metodo_accesso", "auth"]
+
+[identity]
+username_prefix = "l4all_"
+match_by_idnumber = true
+match_legacy_by_email = true
+require_name_match_on_legacy_email = true
+changed_email_policy = "flag_for_review"
+
+[validation]
+allowed_recipient_domains = ["pilot-test.l4all.example"]
+reject_role_addresses = true
+check_common_domain_typos = true
+
+[paths]
+state_db = "var/state.sqlite3"
+inbox_dir = "var/inbox"
+processing_dir = "var/processing"
+processed_dir = "var/processed"
+failed_dir = "var/failed"
+reports_dir = "var/reports"
