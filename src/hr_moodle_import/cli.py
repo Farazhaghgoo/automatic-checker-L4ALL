@@ -80,12 +80,37 @@ def build_parser() -> argparse.ArgumentParser:
     p_check.add_argument("--config", type=Path, required=True, help="Path to TOML configuration file.")
     p_check.add_argument("--env-file", type=Path, default=None, help="Optional .env file containing token.")
 
+    # ui (simple local browser screen for non-technical HR / office staff)
+    p_ui = sub.add_parser(
+        "ui",
+        help="Open a simple local browser upload screen for HR/office staff (no command-line flags needed).",
+    )
+    p_ui.add_argument("--config", type=Path, default=None, help="Optional default TOML configuration file.")
+    p_ui.add_argument("--port", type=int, default=8765, help="Localhost port (default: 8765).")
+    p_ui.add_argument("--open-browser", action="store_true", help="Open default browser automatically.")
+
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "ui":
+        from .web_ui import serve_web_ui
+
+        project_root = (
+            args.config.resolve().parent.parent
+            if (args.config and args.config.resolve().parent.name.lower() == "config")
+            else Path.cwd()
+        )
+        serve_web_ui(
+            project_root=project_root,
+            port=args.port,
+            default_config=args.config,
+            open_browser=args.open_browser,
+        )
+        return 0
 
     config = None
     try:

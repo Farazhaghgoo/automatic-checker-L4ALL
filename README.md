@@ -39,6 +39,13 @@ Run the automated test suite:
 python -m unittest discover -s tests -v
 ```
 
+### 1-Click Browser Upload Screen (For Non-Technical HR / Office Staff)
+
+Non-technical staff do not need to use the command line. Double-click **`Start_Importer.bat`** (or run `hr-moodle-import ui --open-browser`) to open the local browser screen at `http://127.0.0.1:8765/`:
+1. Choose the Moodle environment and select the Excel `.csv` file.
+2. Click **1. Check & Preview File** (catches missing emails, domain typos, ambiguous users, and unknown courses without changing Moodle).
+3. Click **2. Import Valid Learners to Moodle** and click **Download Excel Report (.csv)**.
+
 ---
 
 ## 3. Local Preview & Local Simulation (No Moodle Access Needed)
